@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "name": "VnExpress Giáo dục",
+      "url": "https://vnexpress.net/rss/giao-duc.rss",
+      "type": "rss"
+    },
+    {
+      "name": "Tuổi Trẻ Giáo dục",
+      "url": "https://tuoitre.vn/rss/giao-duc.rss",
+      "type": "rss"
+    },
+    {
+      "name": "Thanh Niên Giáo dục",
+      "url": "https://thanhnien.vn/rss/giao-duc.rss",
+      "type": "rss"
+    },
+    {
+      "name": "ĐHQG-HCM",
+      "url": "https://vnuhcm.edu.vn/",
+      "type": "html"
+    }
+  ],
+  "keywords": [
+    "Đánh giá năng lực",
+    "V-ACT",
+    "ĐHQG",
+    "tốt nghiệp THPT",
+    "tuyển sinh",
+    "2k9",
+    "Bách Khoa",
+    "Bộ GD"
+  ]
+}

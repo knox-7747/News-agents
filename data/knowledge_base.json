@@ -1,0 +1,86 @@
+{
+  "insights": [
+    {
+      "target_audience": "Học sinh 2k9 xuất phát muộn, đang bị burn out và ngợp kiến thức",
+      "core_pain_point": "Hoang mang không biết bắt đầu từ đâu, cày đề lan man dễ đuối sức, cần một giải pháp trọn gói và danh sách tài nguyên rõ ràng.",
+      "hidden_fear": "Sợ xuất phát muộn không kịp tiến độ, mất động lực giữa chừng và hụt hơi trước kỳ thi ĐGNL V-ACT và THPTQG.",
+      "authentic_keywords": [
+        "2k9",
+        "burn out",
+        "ngợp kiến thức",
+        "cày đề lan man",
+        "tự học miễn phí",
+        "1000+ V-ACT",
+        "còn kịp kh ạ",
+        "đuối sức"
+      ],
+      "content_angle": "Anh/chị sinh viên từng thi 1000+ V-ACT liệt kê 8 điều rút ra: dừng cày đề lan man, phân loại kênh YouTube tự học miễn phí uy tín, cách dùng AI sửa câu sai và giữ nhịp học không đuối sức."
+    },
+    {
+      "target_audience": "Học sinh 2k9 có ý định all-in duy nhất THPTQG, xem nhẹ ĐGNL",
+      "core_pain_point": "Chủ quan tin rằng chỉ cần ôn chắc kỳ thi tốt nghiệp THPTQG là đủ, ngại phải ôn thêm cấu trúc đề ĐGNL vì sợ quá tải.",
+      "hidden_fear": "Rủi ro cao khi các trường đại học top cắt giảm chỉ tiêu xét điểm thi tốt nghiệp THPTQG, dễ mất cơ hội nếu chỉ dựa vào một kỳ thi duy nhất.",
+      "authentic_keywords": [
+        "all-in THPTQG",
+        "xuất phát sớm",
+        "quá liều",
+        "cắt giảm chỉ tiêu",
+        "trường top",
+        "ôn song song ĐGNL",
+        "phương án dự phòng"
+      ],
+      "content_angle": "Tiêu đề 'XUẤT PHÁT SỚM MÀ ALL-IN DUY NHẤT THPTQG THÌ QUÁ LIỀU =)))' — phân tích thực tế cắt giảm chỉ tiêu tốt nghiệp ở trường top và cách ôn song song ĐGNL không quá tải."
+    },
+    {
+      "target_audience": "Học sinh 2k9 chăm chỉ, aim điểm cao (1000+ V-ACT, 110+ HSA, 9+ THPTQG)",
+      "core_pain_point": "Cày rất nhiều đề (tới 50 bộ đề) nhưng điểm số vẫn chững lại ở mức 400–500 hoặc chưa bứt được lên ngưỡng mục tiêu do thiếu tổng hợp dạng bài tư duy logic và đọc hiểu.",
+      "hidden_fear": "Sợ nỗ lực sai cách, càng cày đề càng mất tự tin ('trầm cảm vì mức 400 điểm') và không kịp bứt phá điểm số trước ngày thi thật.",
+      "authentic_keywords": [
+        "học sớm không bằng học đúng",
+        "400 điểm",
+        "1000+ V-ACT",
+        "110+ HSA",
+        "9+ THPTQG",
+        "chững điểm",
+        "tư duy logic",
+        "bẫy đề"
+      ],
+      "content_angle": "Nhật ký thực chiến giải thích vì sao cày 50 bộ đề vẫn chững điểm do thiếu tổng hợp dạng bài tư duy logic & đọc hiểu, kèm gợi ý file phân tích bẫy đề hay gặp."
+    }
+  ],
+  "viral_formulas": [
+    {
+      "hook_pattern": "Hook Phản Tư Đầy Tiếc Nuối: 'NẾU ĐƯỢC QUAY LẠI LỚP 12, [NĂM SINH] CHẮC CHẮN SẼ LÀM NHỮNG ĐIỀU NÀY...'",
+      "structure_flow": [
+        "Mở đầu bằng Hook phản tư đầy tiếc nuối từ góc nhìn người đi trước (đã đạt 1000+ V-ACT)",
+        "Đồng cảm ngắn gọn với cảm giác hoang mang, burn out của 2k9",
+        "Liệt kê 8 điều rút ra theo danh sách đánh số (1..8) ngắn gọn, thực chiến: dừng cày đề lan man, phân loại kênh YouTube tự học, dùng AI sửa câu sai, giữ nhịp học",
+        "Kết bài nhẹ nhàng kèm seeding tự nhiên bộ tài liệu/lộ trình ở cuối bài để kích thích Save và Repost"
+      ],
+      "tone_and_style": "Chân thành, phản tư, gần gũi như anh/chị khóa trên truyền lại kinh nghiệm xương máu; chia đoạn ngắn 2–3 dòng, danh sách đánh số rõ ràng, hạn chế emoji.",
+      "cta_mechanism": "Kêu gọi lưu bài (Save) để áp dụng dần và gợi mở tự nhiên ở 10% cuối bài về nguồn tài liệu/lộ trình từng dùng nếu 2k9 cần tham khảo."
+    },
+    {
+      "hook_pattern": "Hook Đảo Ngược Kỳ Vọng & Cảnh Tỉnh Thực Tế: '[HÀNH ĐỘNG TƯỞNG TỐT] MÀ [SAI LẦM PHỔ BIẾN] THÌ VỨT / ĐỪNG ẢO TƯỞNG NỮA'",
+      "structure_flow": [
+        "Hook đánh thẳng vào tư duy chủ quan (all-in duy nhất THPTQG)",
+        "Đưa số liệu/thực tế cắt giảm chỉ tiêu xét tuyển THPTQG ở các trường top",
+        "Hướng dẫn cách ôn song song ĐGNL và THPTQG theo từng bước đánh số không bị quá tải",
+        "CTA mời tranh luận hoặc hỏi lộ trình ở phần bình luận"
+      ],
+      "tone_and_style": "Thẳng thắn, sắc bén, thức tỉnh người đọc khỏi vùng an toàn bằng dẫn chứng thực tế.",
+      "cta_mechanism": "Đặt câu hỏi khơi gợi bình luận về phương án xét tuyển hiện tại và gợi ý nhẹ tài liệu ở cuối bài."
+    },
+    {
+      "hook_pattern": "Hook Bóc Trần Ảo Tưởng Điểm Số: 'HỌC SỚM KHÔNG BẰNG HỌC ĐÚNG: TỪNG TRẦM CẢM VÌ MỨC 400 ĐIỂM ĐẾN CON SỐ 1000+ V-ACT'",
+      "structure_flow": [
+        "Hook kể hành trình lội ngược dòng từ 400 điểm lên 1000+ V-ACT",
+        "Chỉ thẳng nguyên nhân chững điểm dù đã cày 50 bộ đề",
+        "Chia sẻ quy trình tổng hợp dạng bài tư duy logic, đọc hiểu và sổ tay bẫy đề theo danh sách đánh số",
+        "CTA tặng/gửi file phân tích bẫy đề hay gặp ở phần bình luận"
+      ],
+      "tone_and_style": "Thực chiến kiểu nhật ký cá nhân, đồng cảm với học sinh chăm chỉ nhưng sai phương pháp.",
+      "cta_mechanism": "Gợi ý bạn nào cần file phân tích bẫy đề và lộ trình ôn chuẩn thì bình luận để nhận."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "is_approved": true,
+  "overall_score": 9,
+  "seeding_naturalness_check": "Đạt chuẩn xuất sắc. Bài viết giữ trọn vẹn persona anh/chị sinh viên chia sẻ kinh nghiệm xương máu ('cho t', 'hồi t ôn', 'bạn nào sắp thi'). Không xuất hiện bất kỳ đại từ cấm kỵ nào ('chúng tôi', 'trung tâm', 'đội ngũ'). Tên thương hiệu Cpen Team và website cpen.vn chỉ xuất hiện khéo léo ở 10% cuối bài như một gợi ý tài liệu cá nhân đã từng trải nghiệm.",
+  "seo_and_insight_check": "Khớp trọn vẹn insight của 2k9 giai đoạn nước rút (ngợp kiến thức, thiếu giờ làm bài, cày đề lan man). Phương pháp học ngược đánh trúng tâm lý tìm lối tắt thực chiến. Các từ khóa SEO cốt lõi (tự học ĐGNL, luyện thi ĐGNL V-ACT HSA, cấu trúc đề thi ĐGNL, kinh nghiệm luyện đề VACT, tài liệu ôn thi ĐGNL) được lồng ghép mượt mà theo ngữ cảnh bài viết.",
+  "format_check": "Đạt chuẩn định dạng cả 2 nền tảng. Facebook chia đoạn ngắn 2-3 dòng, đánh số rõ ràng 3 bước thực chiến, hạn chế tối đa emoji (chỉ dùng đúng 1 emoji ở hook). Chuỗi Threads gồm 4 đoạn nối tiếp hoàn chỉnh, 100% các đoạn đều dưới ngưỡng 450 ký tự (dao động từ 284 đến 329 ký tự).",
+  "feedback_for_rewrite": ""
+}
