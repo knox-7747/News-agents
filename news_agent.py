@@ -4,8 +4,9 @@ import logging
 import os
 import re
 import time
+from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 from urllib.parse import quote_plus
 
 import feedparser
@@ -121,7 +122,154 @@ def save_sent_links(links: List[str]) -> None:
 
 def clean_text(raw_html: str) -> str:
     unescaped = html.unescape(raw_html or "")
-    return HTML_TAG_RE.sub(" ", unescaped).strip()
+    text = HTML_TAG_RE.sub(" ", unescaped)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+class _ArticleParser(HTMLParser):
+    """Extract headings, paragraphs, and meta description from an article HTML page."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._skip_depth = 0
+        self._current_tag: Optional[str] = None
+        self._buffer: List[str] = []
+        self.headings: List[str] = []
+        self.paragraphs: List[str] = []
+        self.description: str = ""
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        tag_lower = tag.lower()
+        if tag_lower in ("script", "style", "noscript"):
+            self._skip_depth += 1
+            return
+        if self._skip_depth > 0:
+            return
+        if tag_lower == "meta":
+            attr_map = {k.lower(): (v or "") for k, v in attrs}
+            meta_name = attr_map.get("name", "").lower() or attr_map.get("property", "").lower()
+            if meta_name in ("description", "og:description") and not self.description:
+                self.description = clean_text(attr_map.get("content", ""))
+        elif tag_lower in ("h2", "h3", "p"):
+            self._current_tag = tag_lower
+            self._buffer = []
+
+    def handle_endtag(self, tag: str) -> None:
+        tag_lower = tag.lower()
+        if tag_lower in ("script", "style", "noscript") and self._skip_depth > 0:
+            self._skip_depth -= 1
+            return
+        if self._skip_depth > 0:
+            return
+        if tag_lower == self._current_tag:
+            text = re.sub(r"\s+", " ", "".join(self._buffer)).strip()
+            if text:
+                if tag_lower in ("h2", "h3") and len(text) >= 6:
+                    self.headings.append(text)
+                elif tag_lower == "p" and len(text) >= 30:
+                    self.paragraphs.append(text)
+            self._current_tag = None
+            self._buffer = []
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth == 0 and self._current_tag:
+            self._buffer.append(data)
+
+
+def fetch_article_context(url: str) -> Dict[str, object]:
+    if "news.google.com" in url:
+        return {"headings": [], "paragraphs": [], "description": ""}
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": USER_AGENT},
+            timeout=10,
+        )
+        resp.raise_for_status()
+        parser = _ArticleParser()
+        parser.feed(resp.text)
+        return {
+            "headings": parser.headings[:5],
+            "paragraphs": parser.paragraphs[:8],
+            "description": parser.description,
+        }
+    except requests.RequestException as exc:
+        logger.debug("Không tải được nội dung bài viết (%s): %s", url, exc)
+        return {"headings": [], "paragraphs": [], "description": ""}
+
+
+def build_fallback_overview(item: Dict[str, str], article_ctx: Dict[str, object]) -> str:
+    headings: List[str] = article_ctx.get("headings", [])  # type: ignore[assignment]
+    description = str(article_ctx.get("description") or "")
+    rss_summary = clean_text(item.get("summary", ""))
+    lines: List[str] = []
+
+    if headings:
+        for heading in headings[:3]:
+            lines.append(f"• {heading}")
+
+    summary_text = description or rss_summary
+    if summary_text and summary_text.lower() != item["title"].strip().lower():
+        if len(summary_text) > 320:
+            summary_text = summary_text[:317].rsplit(" ", 1)[0] + "..."
+        lines.append(f"• {summary_text}")
+
+    return "\n".join(lines)
+
+
+def generate_ai_overview(
+    item: Dict[str, str],
+    article_ctx: Dict[str, object],
+    gemini_api_key: str,
+) -> str:
+    if not gemini_api_key:
+        return build_fallback_overview(item, article_ctx)
+
+    headings: List[str] = article_ctx.get("headings", [])  # type: ignore[assignment]
+    paragraphs: List[str] = article_ctx.get("paragraphs", [])  # type: ignore[assignment]
+    description = str(article_ctx.get("description") or "")
+    rss_summary = clean_text(item.get("summary", ""))
+
+    context_parts = [f"Tiêu đề: {item['title']}"]
+    if description or rss_summary:
+        context_parts.append(f"Mô tả: {description or rss_summary}")
+    if headings:
+        context_parts.append("Các đề mục:\n- " + "\n- ".join(headings))
+    if paragraphs:
+        body_excerpt = "\n".join(paragraphs)[:2500]
+        context_parts.append(f"Nội dung trích đoạn:\n{body_excerpt}")
+
+    prompt = (
+        "Hãy viết phần AI Overview (đề mục chính và tóm lược nhanh) bằng tiếng Việt "
+        "cho bài báo giáo dục/tuyển sinh sau đây.\n"
+        "Yêu cầu:\n"
+        "- Trình bày 2 đến 4 gạch đầu dòng ngắn gọn bắt đầu bằng ký tự '• '.\n"
+        "- Nêu rõ các mốc thời gian, chỉ tiêu, điểm số, đối tượng hoặc thay đổi quan trọng nếu có.\n"
+        "- Không dùng markdown in đậm/nghiêng, tổng độ dài tối đa 450 ký tự.\n\n"
+        + "\n\n".join(context_parts)
+    )
+
+    api_url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"gemini-2.5-flash:generateContent?key={gemini_api_key}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 250},
+    }
+    try:
+        resp = requests.post(api_url, json=payload, timeout=REQUEST_TIMEOUT)
+        resp.raise_for_status()
+        candidates = resp.json().get("candidates", [])
+        if candidates:
+            parts = candidates[0].get("content", {}).get("parts", [])
+            overview = "".join(part.get("text", "") for part in parts).strip()
+            if overview:
+                return overview
+    except requests.RequestException as exc:
+        logger.warning("Gemini AI Overview lỗi (%s), dùng tóm lược dự phòng.", exc)
+
+    return build_fallback_overview(item, article_ctx)
 
 
 def matches_keywords(title: str, summary: str) -> bool:
@@ -167,15 +315,19 @@ def fetch_rss_entries(source_name: str, url: str) -> List[Dict[str, str]]:
     return items
 
 
-def format_telegram_message(item: Dict[str, str]) -> str:
+def format_telegram_message(item: Dict[str, str], overview: str = "") -> str:
     safe_title = html.escape(item["title"])
     safe_source = html.escape(item["source"])
     safe_link = html.escape(item["link"], quote=True)
-    return (
-        f"🎓 <b>{safe_title}</b>\n"
-        f"📰 Nguồn: {safe_source}\n"
-        f'🔗 <a href="{safe_link}">Đọc bài viết</a>'
-    )
+    parts = [
+        f"🎓 <b>{safe_title}</b>",
+        f"📰 Nguồn: {safe_source}",
+    ]
+    if overview.strip():
+        safe_overview = html.escape(overview.strip())
+        parts.append(f"\n📌 <b>AI Overview (Đề mục & Tóm lược):</b>\n{safe_overview}")
+    parts.append(f'\n🔗 <a href="{safe_link}">Đọc bài viết</a>')
+    return "\n".join(parts)
 
 
 def send_telegram_message(bot_token: str, chat_id: str, text: str) -> bool:
@@ -210,6 +362,7 @@ def collect_all_feeds() -> List[Tuple[str, str]]:
 def main() -> int:
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
     if not bot_token or not chat_id:
         logger.error("Thiếu TELEGRAM_BOT_TOKEN hoặc TELEGRAM_CHAT_ID trong biến môi trường / .env")
@@ -229,7 +382,9 @@ def main() -> int:
             if not matches_keywords(item["title"], item["summary"]):
                 continue
 
-            message = format_telegram_message(item)
+            article_ctx = fetch_article_context(link)
+            overview = generate_ai_overview(item, article_ctx, gemini_api_key)
+            message = format_telegram_message(item, overview)
             if send_telegram_message(bot_token, chat_id, message):
                 sent_links.append(link)
                 sent_set.add(link)
